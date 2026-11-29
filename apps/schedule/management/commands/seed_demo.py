@@ -17,7 +17,7 @@ from apps.linking.extraction import extract_fields
 from apps.linking.models import LinkCandidate
 from apps.linking.service import process_progress_entry
 from apps.schedule.importers import import_schedule_csv
-from apps.schedule.models import Activity, Project
+from apps.schedule.models import Activity, Dependency, Project, WBSNode
 
 # (report_date, activity_code, quantity, unit, raw_text, status)
 SEED_CONFIRMED_ENTRIES = [
@@ -103,9 +103,24 @@ class Command(BaseCommand):
             engineer.save()
         engineer.groups.add(Group.objects.get(name="Site Engineer"))
 
+        planner, p_created = User.objects.get_or_create(
+            username="planner",
+            defaults={"first_name": "Meera", "last_name": "Deshmukh"},
+        )
+        if p_created:
+            planner.set_password("fieldlink123")
+            planner.save()
+        planner.groups.add(Group.objects.get(name="Planner"))
+
         project_name = "8 km Regional Water Transmission Pipeline"
         if not options["no_reset"]:
-            Project.objects.filter(name=project_name).delete()
+            existing = Project.objects.filter(name=project_name)
+            if existing.exists():
+                ProgressEntry.objects.filter(project__in=existing).delete()
+                Dependency.objects.filter(predecessor__project__in=existing).delete()
+                Activity.objects.filter(project__in=existing).delete()
+                WBSNode.objects.filter(project__in=existing).delete()
+                existing.delete()
 
         project, _ = Project.objects.get_or_create(
             name=project_name,
