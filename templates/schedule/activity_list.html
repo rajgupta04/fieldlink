@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Activities · {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="fl-scenery-banner">
+  <img src="{% static 'images/scene-bridges.png' %}" alt="Bridge viaduct scenery" class="fl-scenery-banner-img" />
+  <div class="fl-scenery-banner-overlay"></div>
+  <div class="fl-scenery-banner-content flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-white">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Baseline &amp; Actuals · As-of {{ as_of_date|date:"Y-m-d" }}</span>
+      <h1 class="fl-serif text-2xl sm:text-3xl font-bold mt-0.5">{{ project.name }}</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Actual quantities are derived dynamically from auto &amp; confirmed field updates.</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="{% url 'schedule:import' project.id %}" class="rounded-full border border-white/30 bg-white/15 hover:bg-white/25 px-4 py-2 text-sm font-medium text-white backdrop-blur">Import CSV/XML</a>
+      <a href="{% url 'analytics:dashboard' %}?project={{ project.id }}#control-tower" class="rounded-full bg-white/95 hover:bg-white px-4 py-2 text-sm font-semibold text-emerald-950">Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- Filters -->
+<form
+  method="get"
+  hx-get="{% url 'schedule:activity_list' project.id %}"
+  hx-target="#activity-table-wrapper"
+  hx-push-url="true"
+  hx-trigger="change"
+  class="fl-card p-4 mb-5 flex flex-wrap items-end gap-4">
+  <div>
+    <label class="block text-xs font-medium text-emerald-100/80 mb-1">WBS / Section</label>
+    <select name="wbs" class="fl-input rounded-lg px-3 py-2 text-sm">
+      <option value="">All sections</option>
+      {% for node in wbs_nodes %}
+        <option value="{{ node.id }}" {% if selected_wbs == node.id|stringformat:"s" %}selected{% endif %}>{{ node.code }} · {{ node.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-xs font-medium text-emerald-100/80 mb-1">Work Type</label>
+    <select name="work_type" class="fl-input rounded-lg px-3 py-2 text-sm">
+      <option value="">All work types</option>
+      {% for val, label in work_types %}
+        <option value="{{ val }}" {% if selected_work_type == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <a href="{% url 'schedule:activity_list' project.id %}" class="text-xs font-semibold text-emerald-300 hover:underline py-2">Reset filters</a>
+</form>
+
+<div id="activity-table-wrapper">
+  {% include "schedule/partials/activity_table.html" %}
+</div>
+{% endblock %}

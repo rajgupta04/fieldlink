@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Projects · FieldLink{% endblock %}
+
+{% block content %}
+<div class="fl-scenery-banner">
+  <img src="{% static 'images/scene-buildings.png' %}" alt="Buildings skyline scenery" class="fl-scenery-banner-img" />
+  <div class="fl-scenery-banner-overlay"></div>
+  <div class="fl-scenery-banner-content text-white">
+    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Schedule Portfolio</span>
+    <h1 class="fl-serif text-2xl sm:text-3xl font-bold mt-0.5">Infrastructure Projects</h1>
+    <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Baseline WBS hierarchies, dependencies, and CSV / MS Project XML schedule importers.</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {% for project in projects %}
+    <div class="fl-card p-5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">{{ project.get_project_type_display }}</span>
+          <h2 class="fl-serif text-lg font-bold text-white mt-0.5">{{ project.name }}</h2>
+          <p class="text-xs text-emerald-100/65 mt-1">{{ project.start_date }} to {{ project.end_date }} · {{ project.total_length_m }} m</p>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2 text-xs">
+        <span class="rounded-full bg-white/10 border border-emerald-200/20 px-3 py-1 text-emerald-100 font-medium">{{ project.wbs.count }} WBS sections</span>
+        <span class="rounded-full bg-white/10 border border-emerald-200/20 px-3 py-1 text-emerald-100 font-medium">{{ project.activities.count }} activities</span>
+      </div>
+      <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-2">
+        <a href="{% url 'analytics:dashboard' %}?project={{ project.id }}#control-tower" class="fl-btn-primary rounded-full px-4 py-1.5 text-sm font-medium">Dashboard</a>
+        <a href="{% url 'schedule:activity_list' project.id %}" class="fl-btn-secondary rounded-full px-4 py-1.5 text-sm font-medium">Activities</a>
+        <a href="{% url 'schedule:import' project.id %}" class="fl-btn-secondary rounded-full px-4 py-1.5 text-sm font-medium">Import CSV/XML</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="fl-card p-6 text-sm text-emerald-100/70">
+      No projects found. Run <code>python manage.py seed_demo</code>.
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

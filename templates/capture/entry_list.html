@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Entries &amp; Review Queue · FieldLink{% endblock %}
+
+{% block content %}
+<div class="fl-scenery-banner">
+  <img src="{% static 'images/scene-road.png' %}" alt="Highway corridor scenery" class="fl-scenery-banner-img" />
+  <div class="fl-scenery-banner-overlay"></div>
+  <div class="fl-scenery-banner-content flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-white">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Human-in-the-Loop Verification</span>
+      <h1 class="fl-serif text-2xl sm:text-3xl font-bold mt-0.5">Field Entries &amp; Review Queue</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Low-confidence updates queue here with top-3 score breakdowns so nothing is silently mis-linked.</p>
+    </div>
+    <a href="{% url 'capture:entry_create' %}" class="rounded-full bg-white/95 hover:bg-white text-emerald-950 px-5 py-2 text-sm font-semibold shadow-sm whitespace-nowrap">+ New Field Update</a>
+  </div>
+</div>
+
+<!-- Status Filter Tabs -->
+<div class="flex flex-wrap items-center gap-2 mb-5">
+  <a
+    href="{% url 'capture:entry_list' %}"
+    hx-get="{% url 'capture:entry_list' %}"
+    hx-target="#entries-container"
+    hx-push-url="true"
+    class="rounded-full px-4 py-1.5 text-sm font-medium border transition {% if not selected_status %}bg-white/90 text-emerald-950 border-white font-semibold{% else %}bg-white/10 text-emerald-100 border-emerald-200/20 hover:bg-white/20{% endif %}">
+    All
+  </a>
+  {% for code, label in status_choices %}
+    <a
+      href="{% url 'capture:entry_list' %}?status={{ code }}"
+      hx-get="{% url 'capture:entry_list' %}?status={{ code }}"
+      hx-target="#entries-container"
+      hx-push-url="true"
+      class="rounded-full px-4 py-1.5 text-sm font-medium border transition {% if selected_status == code %}bg-white/90 text-emerald-950 border-white font-semibold{% else %}bg-white/10 text-emerald-100 border-emerald-200/20 hover:bg-white/20{% endif %}">
+      {{ label }}
+      {% if code == 'pending' and pending_count > 0 %}
+        <span class="ml-1 rounded-full bg-amber-300 text-amber-950 px-1.5 py-0.5 text-xs font-bold">{{ pending_count }}</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>
+
+<div id="entries-container" class="space-y-4">
+  {% include "capture/partials/entry_rows.html" %}
+</div>
+{% endblock %}

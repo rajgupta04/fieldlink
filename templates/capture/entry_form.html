@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Submit Field Update · FieldLink{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <div class="fl-scenery-banner">
+    <img src="{% static 'images/scene-waterpipeline.png' %}" alt="Water pipeline field scenery" class="fl-scenery-banner-img" />
+    <div class="fl-scenery-banner-overlay"></div>
+    <div class="fl-scenery-banner-content text-white">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Daily Field Capture</span>
+      <h1 class="fl-serif text-2xl sm:text-3xl font-bold mt-0.5">Submit Site Update</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Enter messy site text as reported from the field. FieldLink extracts quantity, unit, chainage, and work type automatically.</p>
+    </div>
+  </div>
+
+  <div class="fl-card p-5 sm:p-6 mb-6">
+    <form
+      method="post"
+      enctype="multipart/form-data"
+      hx-post="{% url 'capture:entry_create' %}"
+      hx-target="#submission-result"
+      hx-swap="innerHTML"
+      hx-encoding="multipart/form-data"
+      hx-indicator="#submit-spinner"
+      class="space-y-4">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-emerald-100 mb-1.5">Project</label>
+          {{ form.project }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-emerald-100 mb-1.5">Report Date</label>
+          {{ form.report_date }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-emerald-100 mb-1.5">Site Update Text</label>
+        {{ form.raw_text }}
+        <div class="mt-2.5 flex flex-wrap gap-1.5 text-xs">
+          <span class="text-emerald-100/60 self-center">Quick examples:</span>
+          <button type="button" onclick="fillExample('Laid 120m 300mm DI pipe near ch 2+400, dewatering ongoing')" class="rounded-full bg-white/10 border border-emerald-200/20 hover:bg-white/20 px-3 py-1 text-emerald-100">Clear laying update</button>
+          <button type="button" onclick="fillExample('Dug 180 m in hard rock stretch')" class="rounded-full bg-white/10 border border-emerald-200/20 hover:bg-white/20 px-3 py-1 text-emerald-100">Ambiguous update</button>
+          <button type="button" onclick="fillExample('DI pipe jnt 14 nos completed at ch 2+700')" class="rounded-full bg-white/10 border border-emerald-200/20 hover:bg-white/20 px-3 py-1 text-emerald-100">Abbreviated jointing</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-emerald-100 mb-1.5">Quantity Override (Optional)</label>
+          {{ form.quantity }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-emerald-100 mb-1.5">Unit Override (Optional)</label>
+          {{ form.unit }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-emerald-100 mb-1.5">Site Photo (Optional)</label>
+        {{ form.photo }}
+      </div>
+
+      <div class="pt-2 flex items-center gap-3">
+        <button type="submit" class="fl-btn-primary w-full sm:w-auto rounded-full px-7 py-3 text-base font-semibold shadow-sm">
+          Submit &amp; Link Update
+        </button>
+        <span id="submit-spinner" class="htmx-indicator items-center gap-2 text-sm text-emerald-200">
+          Extracting &amp; scoring...
+        </span>
+      </div>
+    </form>
+  </div>
+
+  <div id="submission-result" class="mb-6"></div>
+
+  <div class="fl-card p-5">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-200/75">Recent Submissions</h2>
+      <a href="{% url 'capture:entry_list' %}" class="text-xs font-semibold text-emerald-300 hover:underline">View all &amp; review queue →</a>
+    </div>
+    <div class="divide-y divide-white/10 text-sm">
+      {% for e in recent_entries %}
+        <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="font-medium text-white">{{ e.raw_text }}</div>
+            <div class="text-xs text-emerald-100/65">
+              {{ e.report_date }} · Qty: {{ e.quantity|default:"-" }} {{ e.unit }}
+              {% if e.activity %} · Linked: <b class="text-emerald-200">{{ e.activity.code }}</b>{% endif %}
+            </div>
+          </div>
+          <span class="self-start sm:self-center rounded-full px-2.5 py-0.5 text-xs font-semibold border
+            {% if e.link_status == 'auto' %}bg-emerald-500/20 border-emerald-400/35 text-emerald-200
+            {% elif e.link_status == 'confirmed' %}bg-teal-500/20 border-teal-400/35 text-teal-200
+            {% elif e.link_status == 'pending' %}bg-amber-500/20 border-amber-400/35 text-amber-200
+            {% else %}bg-white/10 border-white/20 text-slate-200{% endif %}">
+            {{ e.get_link_status_display }}
+          </span>
+        </div>
+      {% empty %}
+        <p class="text-emerald-100/65 text-sm">No entries submitted yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  function fillExample(text) {
+    const area = document.querySelector('textarea[name="raw_text"]');
+    if (area) {
+      area.value = text;
+      area.focus();
+    }
+  }
+</script>
+{% endblock %}

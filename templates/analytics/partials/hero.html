@@ -1,0 +1,175 @@
+{% load static %}
+<section class="hero-stage" aria-label="FieldLink Infrastructure Showcase">
+  <img
+    id="hero-backdrop-img"
+    src="{% static 'images/scene-waterpipeline.png' %}"
+    alt="Misty morning civil infrastructure landscape"
+    class="hero-backdrop-img"
+    fetchpriority="high"
+    decoding="async"
+  />
+
+  <!-- Interactive Foggy Glass Condensation & Droplet Canvas -->
+  <canvas id="foggy-glass-canvas" class="hero-fog-canvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Geometric Accents (similar to AyurVarta ambient layer) -->
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="floating-node" style="top: 16%; left: 24%; animation-delay: 0s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,12 12,22 3,12" stroke="rgba(198,248,234,0.75)" stroke-width="1.5" fill="rgba(164,244,220,0.16)"/></svg>
+    </span>
+    <span class="floating-node" style="top: 22%; left: 74%; animation-delay: 1.5s;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="rgba(220,248,240,0.65)" stroke-width="1.4" fill="rgba(180,245,228,0.14)"/></svg>
+    </span>
+    <span class="floating-node" style="top: 68%; left: 16%; animation-delay: 0.9s;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 16L12 4L20 16H4Z" stroke="rgba(188,246,226,0.6)" stroke-width="1.4" fill="rgba(164,240,218,0.12)"/></svg>
+    </span>
+    <span class="floating-node" style="top: 72%; left: 82%; animation-delay: 2.1s;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="3" stroke="rgba(208,248,236,0.65)" stroke-width="1.4" fill="rgba(176,245,226,0.12)"/></svg>
+    </span>
+  </div>
+
+  <!-- Top-Left Brand Mark -->
+  <a href="{% url 'analytics:dashboard' %}" class="top-left-brand" aria-label="FieldLink Home">
+    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" fill="rgba(255,255,255,0.10)"/>
+      <path d="M10 21C13 14 17 12 26 12C23 20 19 24 10 21Z" fill="url(#brandGlow)" />
+      <circle cx="18" cy="18" r="3" fill="#ffffff" />
+      <defs>
+        <linearGradient id="brandGlow" x1="10" y1="22" x2="26" y2="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#86efac"/>
+          <stop offset="100%" stop-color="#e0f2fe"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="top-brand-name">FieldLink</span>
+  </a>
+
+  <!-- Top-Right Glass Pill Navigation (AyurVarta style) -->
+  <nav class="top-glass-nav" aria-label="Primary navigation">
+    <button
+      type="button"
+      class="glass-nav-home-active"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/>
+      </svg>
+    </button>
+    <a href="#control-tower" class="glass-nav-link">Dashboard</a>
+    <a href="{% url 'capture:entry_create' %}" class="glass-nav-link">Capture</a>
+    <a href="{% url 'capture:entry_list' %}?status=pending" class="glass-nav-link">
+      Review{% if pending_count %} ({{ pending_count }}){% endif %}
+    </a>
+    <a href="{% url 'schedule:project_list' %}" class="glass-nav-link">Schedule</a>
+  </nav>
+
+  <!-- Center Liquid Glass Brand Stack & Infrastructure Sector Switcher -->
+  <div class="center-stage">
+    <div class="wordmark-wrap">
+      <span class="accent-left" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L22 10L14 26L6 10L14 2Z" fill="url(#accentGrad)" fill-opacity="0.9"/>
+          <defs>
+            <linearGradient id="accentGrad" x1="6" y1="2" x2="22" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#bbf7d0"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+
+      <h1 class="liquid-title">FieldLink</h1>
+
+      <span class="accent-right" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="7" stroke="#a7f3d0" stroke-width="2" fill="rgba(167,243,208,0.22)"/>
+          <path d="M18 4V9M18 27V32M4 18H9M27 18H32" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="divider-row" aria-hidden="true">
+      <span class="divider-line-left"></span>
+      <svg width="32" height="24" viewBox="0 0 40 28" fill="none">
+        <path d="M20 3L27 14L20 25L13 14L20 3Z" fill="rgba(255,255,255,0.92)"/>
+        <path d="M6 14H12M28 14H34" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="divider-line-right"></span>
+    </div>
+
+    <p class="hero-subtitle">Turn Messy Site Updates into Real-Time Schedule Intelligence</p>
+
+    <!-- Domain Selector Pills -->
+    <div class="domain-pills-row" role="tablist" aria-label="Infrastructure Domains">
+      <button type="button" class="domain-pill active" data-domain-key="waterpipeline">
+        <span>Water Pipeline</span>
+      </button>
+      <button type="button" class="domain-pill" data-domain-key="road">
+        <span>Roads &amp; Highways</span>
+      </button>
+      <button type="button" class="domain-pill" data-domain-key="buildings">
+        <span>Buildings</span>
+      </button>
+      <button type="button" class="domain-pill" data-domain-key="bridges">
+        <span>Bridges &amp; Flyovers</span>
+      </button>
+      <button type="button" class="domain-pill" data-domain-key="metro">
+        <span>Metro &amp; Rail</span>
+      </button>
+      <button type="button" class="domain-pill" data-domain-key="utilities">
+        <span>Urban Utilities</span>
+      </button>
+    </div>
+
+    <!-- Live Frosted Domain Preview Card -->
+    <div class="domain-preview-glass">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <span id="domain-preview-title" class="text-sm font-semibold text-white">Water Pipeline Corridors</span>
+        <span id="domain-preview-badge" class="rounded-full bg-emerald-400/20 border border-emerald-200/40 px-2.5 py-0.5 text-[11px] font-medium text-emerald-100">Active Demo · 8 km DI/HDPE</span>
+      </div>
+      <div id="domain-preview-stages" class="text-xs text-slate-200/90 mb-2">
+        Survey -&gt; Trenching -&gt; Sand Bedding -&gt; Pipe Laying -&gt; Jointing -&gt; Hydrotest -&gt; Backfill
+      </div>
+      <div class="rounded-lg bg-black/25 border border-white/15 px-3 py-2 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <span id="domain-preview-sample" class="italic text-sky-100">"Laid 120m 300mm DI pipe near ch 2+400, dewatering ongoing"</span>
+        <span id="domain-preview-extracted" class="font-semibold text-emerald-200 whitespace-nowrap">120 m · laying · CH 2+400 -&gt; PL-02-LAY</span>
+      </div>
+    </div>
+
+    <!-- CTA Row -->
+    <div class="hero-cta-row">
+      <a href="#control-tower" class="explore-glass-btn">
+        <span>Explore Control Tower</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+      <a href="{% url 'capture:entry_create' %}" class="secondary-glass-btn">
+        <span>+ Submit Field Update</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Fog Glass Toggle (mirrors AyurVarta Sound Toggle) -->
+  <button id="fog-toggle-btn" type="button" class="fog-toggle-btn" aria-label="Toggle foggy glass effect">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+    </svg>
+    <span id="fog-toggle-label">Fog Glass On</span>
+  </button>
+
+  <!-- Bottom-Center Scroll Mouse Indicator -->
+  <button
+    type="button"
+    class="scroll-cue-btn"
+    onclick="document.getElementById('control-tower')?.scrollIntoView({ behavior: 'smooth' })"
+    aria-label="Scroll to Control Tower">
+    <span class="mouse-outline"><span class="mouse-wheel"></span></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+
+  <!-- Bottom-Right Status Pill (mirrors AyurVarta bottom-right pill) -->
+  <a href="{% url 'capture:entry_list' %}?status=pending" class="hero-status-pill">
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span>{% if project %}{{ project.activities.count }} Activities{% else %}Demo Ready{% endif %} · {{ pending_count|default:0 }} Pending Review</span>
+  </a>
+</section>

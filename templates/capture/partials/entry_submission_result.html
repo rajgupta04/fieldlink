@@ -1,0 +1,64 @@
+<div class="fl-card p-5 {% if entry.link_status == 'auto' %}border-emerald-400/40{% else %}border-amber-400/40{% endif %}">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="flex items-center gap-2">
+      <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase border
+        {% if entry.link_status == 'auto' %}bg-emerald-500/20 border-emerald-400/35 text-emerald-200{% else %}bg-amber-500/20 border-amber-400/35 text-amber-200{% endif %}">
+        {{ entry.get_link_status_display }}
+      </span>
+      {% if entry.link_confidence %}
+        <span class="text-xs text-emerald-100/75">Confidence: <b class="text-white">{{ entry.link_confidence|floatformat:2 }}</b> · Method: {{ entry.extraction_method }}</span>
+      {% endif %}
+    </div>
+    <a href="{% url 'analytics:dashboard' %}#control-tower" class="text-xs font-medium text-emerald-300 hover:underline">View on Dashboard →</a>
+  </div>
+
+  <p class="text-sm font-medium text-white mb-3">{{ entry.raw_text }}</p>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-4">
+    <div class="fl-inset-surface p-2.5">
+      <span class="text-emerald-100/60 block">Quantity</span>
+      <b class="text-white">{{ entry.quantity|default:"-" }} {{ entry.unit }}</b>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <span class="text-emerald-100/60 block">Work Type</span>
+      <b class="text-white">{{ entry.extracted.work_type|default:"-" }}</b>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <span class="text-emerald-100/60 block">Chainage (m)</span>
+      <b class="text-white">{{ entry.extracted.chainage_from_m|default:"-" }}{% if entry.extracted.chainage_to_m and entry.extracted.chainage_to_m != entry.extracted.chainage_from_m %} – {{ entry.extracted.chainage_to_m }}{% endif %}</b>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <span class="text-emerald-100/60 block">Linked Activity</span>
+      <b class="text-white">{% if entry.activity %}{{ entry.activity.code }}{% else %}Needs Review{% endif %}</b>
+    </div>
+  </div>
+
+  {% if candidates %}
+    <div class="border-t border-white/10 pt-3">
+      <div class="text-xs font-semibold uppercase text-emerald-200/75 mb-2">Top Ranked Candidates</div>
+      <div class="space-y-2">
+        {% for cand in candidates %}
+          <div class="fl-inset-surface p-2.5 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="font-bold text-emerald-200">#{{ cand.rank }} {{ cand.activity.code }}</span>
+              <span class="text-white">· {{ cand.activity.name }}</span>
+              <div class="text-[11px] text-emerald-100/65 mt-0.5">
+                Text {{ cand.breakdown.text_similarity }} · Unit {{ cand.breakdown.unit_match }} · Chainage {{ cand.breakdown.chainage_overlap }} · Date {{ cand.breakdown.date_fit }} · Type {{ cand.breakdown.work_type_match }}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white">{{ cand.score|floatformat:2 }}</span>
+              {% if entry.link_status == 'pending' %}
+                <form method="post" action="{% url 'capture:entry_link' entry.id %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="activity_id" value="{{ cand.activity.id }}" />
+                  <button type="submit" class="fl-btn-primary rounded-full px-3 py-1 font-medium">Confirm</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>

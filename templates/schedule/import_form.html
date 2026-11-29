@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Import Schedule · {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="fl-scenery-banner">
+    <img src="{% static 'images/scene-metro.png' %}" alt="Metro viaduct scenery" class="fl-scenery-banner-img" />
+    <div class="fl-scenery-banner-overlay"></div>
+    <div class="fl-scenery-banner-content text-white">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Schedule Ingestion</span>
+      <h1 class="fl-serif text-2xl font-bold mt-0.5">Import Baseline Schedule</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Upload CSV (with optional dependencies CSV) or MS Project XML for <b>{{ project.name }}</b>.</p>
+    </div>
+  </div>
+
+  <div class="fl-card p-6">
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium text-emerald-100 mb-1.5">Schedule File (.csv or .xml)</label>
+        <input type="file" name="schedule_file" accept=".csv,.xml" required class="w-full text-sm text-emerald-100/80 file:mr-3 file:rounded-full file:border file:border-emerald-200/30 file:bg-emerald-900/60 file:px-4 file:py-2 file:font-medium file:text-emerald-100" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-emerald-100 mb-1.5">Dependencies CSV (Optional, for CSV import)</label>
+        <input type="file" name="deps_file" accept=".csv" class="w-full text-sm text-emerald-100/80 file:mr-3 file:rounded-full file:border file:border-white/20 file:bg-white/10 file:px-4 file:py-2 file:font-medium file:text-emerald-100" />
+      </div>
+      <label class="flex items-center gap-2 text-sm text-emerald-100/85">
+        <input type="checkbox" name="replace_existing" class="rounded border-emerald-200/30 bg-emerald-950" />
+        <span>Replace existing schedule activities &amp; dependencies</span>
+      </label>
+      <div class="pt-2 flex gap-3">
+        <button type="submit" class="fl-btn-primary rounded-full px-6 py-2.5 text-sm font-semibold">Upload &amp; Validate</button>
+        <a href="{% url 'schedule:activity_list' project.id %}" class="fl-btn-secondary rounded-full px-5 py-2.5 text-sm font-medium">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}FieldLink · Infrastructure Progress Control{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.css" />
+  <script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.min.js"></script>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}" />
+  <style>
+    .gantt .bar-wrapper.gantt-red .bar { fill: rgba(220, 38, 38, 0.35); stroke: #f87171; }
+    .gantt .bar-wrapper.gantt-red .bar-progress { fill: #ef4444; }
+    .gantt .bar-wrapper.gantt-amber .bar { fill: rgba(217, 119, 6, 0.35); stroke: #fbbf24; }
+    .gantt .bar-wrapper.gantt-amber .bar-progress { fill: #f59e0b; }
+    .gantt .bar-wrapper.gantt-green .bar { fill: rgba(16, 185, 129, 0.30); stroke: #34d399; }
+    .gantt .bar-wrapper.gantt-green .bar-progress { fill: #10b981; }
+    .htmx-indicator { display: none; }
+    .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline-flex; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="fl-theme min-h-screen flex flex-col" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {% block hero %}{% endblock %}
+
+  {% block top_header %}
+  <header class="fl-sub-header text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="{% url 'analytics:dashboard' %}" class="font-bold tracking-tight text-lg flex items-center gap-2.5">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" fill="rgba(255,255,255,0.10)"/>
+          <path d="M10 21C13 14 17 12 26 12C23 20 19 24 10 21Z" fill="#a7f3d0" />
+          <circle cx="18" cy="18" r="3" fill="#ffffff" />
+        </svg>
+        <span class="fl-serif">FieldLink</span>
+      </a>
+
+      <nav class="hidden md:flex items-center fl-glass-pill-bar">
+        <a href="{% url 'analytics:dashboard' %}" class="fl-glass-pill-link">Home</a>
+        <a href="{% url 'analytics:dashboard' %}#control-tower" class="fl-glass-pill-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{% url 'capture:entry_create' %}" class="fl-glass-pill-link {% if request.resolver_match.url_name == 'entry_create' %}active{% endif %}">Capture</a>
+        <a href="{% url 'capture:entry_list' %}" class="fl-glass-pill-link {% if request.resolver_match.url_name == 'entry_list' %}active{% endif %}">Review Queue</a>
+        <a href="{% url 'schedule:project_list' %}" class="fl-glass-pill-link {% if request.resolver_match.app_name == 'schedule' %}active{% endif %}">Schedule</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 text-sm">
+        <a href="{% url 'capture:entry_create' %}" class="md:hidden rounded-full bg-white/90 text-emerald-950 px-3 py-1 text-xs font-semibold">+ Update</a>
+        <a href="/admin/" class="text-emerald-100/90 hover:text-white text-xs border border-white/25 rounded-full px-3 py-1 bg-white/10">Admin</a>
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    {% if messages %}
+      <div class="space-y-2 mb-5">
+        {% for message in messages %}
+          <div class="rounded-xl border px-4 py-3 text-sm flex items-center justify-between backdrop-blur-md
+            {% if message.tags == 'success' %}bg-emerald-950/70 border-emerald-400/35 text-emerald-100
+            {% elif message.tags == 'warning' %}bg-amber-950/70 border-amber-400/35 text-amber-100
+            {% elif message.tags == 'error' %}bg-rose-950/70 border-rose-400/35 text-rose-100
+            {% else %}bg-teal-950/70 border-teal-400/35 text-teal-100{% endif %}">
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-emerald-200/10 bg-black/25 backdrop-blur-md py-4 text-xs text-emerald-100/70 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between gap-2">
+      <span class="font-medium text-emerald-100">FieldLink · Intelligent Data Capture &amp; Schedule-Linking Layer</span>
+      <span>Water Pipeline · Roads · Buildings · Bridges · Metro · Urban Utilities</span>
+    </div>
+  </footer>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

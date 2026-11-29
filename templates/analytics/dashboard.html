@@ -1,0 +1,453 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}FieldLink · Infrastructure Progress Control{% endblock %}
+
+{% block top_header %}{% endblock %}
+
+{% block hero %}
+  {% include "analytics/partials/hero.html" %}
+{% endblock %}
+
+{% block content %}
+<div id="control-tower" class="pt-4 scroll-mt-6">
+  <!-- Domain Coverage Strip with Distinct Scenery Cards -->
+  <section class="mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Multi-Sector Scenery &amp; Coverage</span>
+        <h2 class="fl-serif text-2xl font-bold text-white mt-0.5">Built for Linear &amp; Vertical Infrastructure</h2>
+        <p class="text-xs text-emerald-100/70 mt-0.5">Select any infrastructure sector card below to preview its scenery and linking template in the hero showcase.</p>
+      </div>
+      <a href="{% url 'schedule:project_list' %}" class="text-xs font-semibold text-emerald-300 hover:text-emerald-200 hover:underline">Manage Schedules &amp; Import CSV/XML →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <button type="button" class="fl-sector-card active" data-domain-key="waterpipeline" data-scroll-hero="true">
+        <img src="{% static 'images/scene-waterpipeline.png' %}" alt="Water pipeline valley scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Water Pipeline</span>
+            <span class="rounded-full bg-emerald-400/25 border border-emerald-200/40 text-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold">Live Demo</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Chainage-aware linking (<code class="text-emerald-200">CH 2+400</code>, <code class="text-emerald-200">km 1.5</code>) across survey, trenching, bedding, DI/HDPE laying, jointing, and hydrotest.</p>
+        </div>
+      </button>
+
+      <button type="button" class="fl-sector-card" data-domain-key="road" data-scroll-hero="true">
+        <img src="{% static 'images/scene-road.png' %}" alt="Roads and highways scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Roads &amp; Highways</span>
+            <span class="rounded-full bg-white/15 border border-white/25 text-white px-2.5 py-0.5 text-[11px] font-medium">Supported</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Track linear chainage packages for subgrade, GSB, WMM, DBM, bituminous concrete, culverts, and road markings.</p>
+        </div>
+      </button>
+
+      <button type="button" class="fl-sector-card" data-domain-key="buildings" data-scroll-hero="true">
+        <img src="{% static 'images/scene-buildings.png' %}" alt="Buildings skyline scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Buildings &amp; Structures</span>
+            <span class="rounded-full bg-white/15 border border-white/25 text-white px-2.5 py-0.5 text-[11px] font-medium">Supported</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Map WBS by tower, floor, or zone across foundations, RCC pours, masonry, MEP rough-ins, and finishing.</p>
+        </div>
+      </button>
+
+      <button type="button" class="fl-sector-card" data-domain-key="bridges" data-scroll-hero="true">
+        <img src="{% static 'images/scene-bridges.png' %}" alt="Bridges and viaduct scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Bridges &amp; Flyovers</span>
+            <span class="rounded-full bg-white/15 border border-white/25 text-white px-2.5 py-0.5 text-[11px] font-medium">Template Ready</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Span-by-span dependency tracking from bored piling and pier caps to girder launching and deck slab casting.</p>
+        </div>
+      </button>
+
+      <button type="button" class="fl-sector-card" data-domain-key="metro" data-scroll-hero="true">
+        <img src="{% static 'images/scene-metro.png' %}" alt="Metro rail viaduct scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Metro &amp; Rail Corridors</span>
+            <span class="rounded-full bg-white/15 border border-white/25 text-white px-2.5 py-0.5 text-[11px] font-medium">Template Ready</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Monitor precast segment erection, track plinths, rail welding, OHE masts, and station civil works.</p>
+        </div>
+      </button>
+
+      <button type="button" class="fl-sector-card" data-domain-key="utilities" data-scroll-hero="true">
+        <img src="{% static 'images/hero-infra.png' %}" alt="Urban utilities corridor scenery" class="fl-sector-bg" />
+        <div class="fl-sector-overlay"></div>
+        <div class="relative z-10 text-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="fl-serif text-base font-bold">Urban Utilities &amp; Drainage</span>
+            <span class="rounded-full bg-white/15 border border-white/25 text-white px-2.5 py-0.5 text-[11px] font-medium">Template Ready</span>
+          </div>
+          <p class="text-xs text-emerald-50/90 leading-relaxed">Capture stormwater drains, sewer networks, inspection chambers, and underground cable ducting updates.</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+{% if not project %}
+  <div class="fl-card p-8 text-center">
+    <h2 class="fl-serif text-xl font-semibold text-white mb-2">No Project Loaded</h2>
+    <p class="text-emerald-100/75 mb-4">Run <code>python manage.py seed_demo</code> to load the synthetic 8 km water pipeline project.</p>
+    <a href="{% url 'schedule:project_list' %}" class="fl-btn-primary inline-flex items-center rounded-full px-5 py-2 text-sm font-medium">Go to Projects</a>
+  </div>
+{% else %}
+  <!-- Control Tower Atmospheric Banner -->
+  <div class="fl-scenery-banner">
+    <img id="tower-banner-img" src="{% static 'images/scene-waterpipeline.png' %}" alt="Active project scenery" class="fl-scenery-banner-img" />
+    <div class="fl-scenery-banner-overlay"></div>
+    <div class="fl-scenery-banner-content flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 text-white">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+          <span>Control Tower</span>
+          <span>·</span>
+          <span>As-of {{ as_of_date|date:"Y-m-d" }}</span>
+        </div>
+        <h2 class="fl-serif text-2xl sm:text-3xl font-bold mt-0.5">{{ project.name }}</h2>
+        <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">{{ project.start_date }} to {{ project.end_date }} · {{ project.total_length_m }} m total length</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'capture:entry_create' %}" class="rounded-full bg-white/95 hover:bg-white text-emerald-950 px-4 py-2 text-sm font-semibold shadow-sm">+ Submit Field Update</a>
+        <a href="{% url 'capture:entry_list' %}?status=pending" class="rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur text-white px-4 py-2 text-sm font-medium">
+          Review Queue
+          {% if pending_count > 0 %}
+            <span class="ml-1 inline-flex items-center rounded-full bg-amber-300 text-amber-950 px-2 py-0.5 text-xs font-bold">{{ pending_count }}</span>
+          {% endif %}
+        </a>
+        <a href="{% url 'schedule:activity_list' project.id %}" class="rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur text-white px-4 py-2 text-sm font-medium">Activities</a>
+        <form method="post" action="{% url 'analytics:simulate_day' %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-200/40 backdrop-blur text-white px-4 py-2 text-sm font-semibold">Simulate Day</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="fl-card p-4">
+      <div class="text-xs font-medium text-emerald-200/75 uppercase tracking-wide">Actual Progress</div>
+      <div class="mt-1 flex items-baseline justify-between">
+        <span class="text-3xl font-bold text-white">{{ summary.actual_pct }}%</span>
+        <span class="text-xs text-emerald-100/60">Weighted</span>
+      </div>
+      <div class="mt-2.5 h-2 w-full rounded-full bg-white/10 overflow-hidden">
+        <div class="h-full bg-emerald-400 rounded-full" style="width: {{ summary.actual_pct }}%"></div>
+      </div>
+    </div>
+
+    <div class="fl-card p-4">
+      <div class="text-xs font-medium text-emerald-200/75 uppercase tracking-wide">Baseline Planned</div>
+      <div class="mt-1 flex items-baseline justify-between">
+        <span class="text-3xl font-bold text-white">{{ summary.planned_pct }}%</span>
+        <span class="text-xs font-medium {% if summary.spi and summary.spi < 0.9 %}text-rose-300{% else %}text-emerald-200/80{% endif %}">
+          SPI: {{ summary.spi|default:"-" }}
+        </span>
+      </div>
+      <div class="mt-2.5 h-2 w-full rounded-full bg-white/10 overflow-hidden">
+        <div class="h-full bg-slate-300/60 rounded-full" style="width: {{ summary.planned_pct }}%"></div>
+      </div>
+    </div>
+
+    <div class="fl-card p-4">
+      <div class="text-xs font-medium text-emerald-200/75 uppercase tracking-wide">Schedule Variance</div>
+      <div class="mt-1 flex items-baseline justify-between">
+        <span class="text-3xl font-bold {% if summary.flag == 'red' %}text-rose-300{% elif summary.flag == 'amber' %}text-amber-300{% else %}text-emerald-300{% endif %}">
+          {% if summary.variance_pts > 0 %}-{{ summary.variance_pts }}{% else %}+{{ summary.variance_pts|cut:"-" }}{% endif %} pts
+        </span>
+        <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase border
+          {% if summary.flag == 'red' %}bg-rose-500/20 border-rose-400/35 text-rose-200{% elif summary.flag == 'amber' %}bg-amber-500/20 border-amber-400/35 text-amber-200{% else %}bg-emerald-500/20 border-emerald-400/35 text-emerald-200{% endif %}">
+          {{ summary.flag }}
+        </span>
+      </div>
+      <p class="mt-2 text-xs text-emerald-100/65">{{ total_entries }} total field updates captured</p>
+    </div>
+
+    <div class="fl-card p-4">
+      <div class="text-xs font-medium text-emerald-200/75 uppercase tracking-wide">Activity Health</div>
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1 rounded-full bg-rose-500/20 border border-rose-400/30 px-2.5 py-1 text-rose-200">{{ summary.red_count }} Red</span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-400/30 px-2.5 py-1 text-amber-200">{{ summary.amber_count }} Amber</span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-1 text-emerald-200">{{ summary.green_count }} Green</span>
+      </div>
+      <p class="mt-2 text-xs text-emerald-100/65">Pending human review: {{ pending_count }}</p>
+    </div>
+  </div>
+
+  <!-- S-Curve + Delay Alerts Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 items-start">
+    <div class="lg:col-span-2 fl-card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="fl-serif text-base font-bold text-white">Project S-Curve (Planned vs. Actual)</h3>
+          <p class="text-xs text-emerald-100/75">Weighted cumulative progress across all activities</p>
+        </div>
+      </div>
+      <div class="h-72">
+        <canvas id="scurveChart"></canvas>
+      </div>
+    </div>
+
+    <div class="fl-card p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="fl-serif text-base font-bold text-white">Delay Alerts</h3>
+          <p class="text-xs text-emerald-100/75">Auto-refreshes every 5s · Click to inspect</p>
+        </div>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" title="Live polling"></span>
+      </div>
+      <div
+        id="delay-alerts-container"
+        class="flex-1 overflow-y-auto max-h-72 pr-1"
+        hx-get="{% url 'analytics:delays' %}?project={{ project.id }}"
+        hx-trigger="every 5s"
+        hx-swap="innerHTML">
+        {% include "analytics/partials/delay_alerts.html" %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Gantt + Activity Detail Panel -->
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+    <div class="xl:col-span-2 fl-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <h3 class="fl-serif text-base font-bold text-white">Schedule Gantt with Actual Overlay</h3>
+          <p class="text-xs text-emerald-100/75">Auto-centered on active schedule · Green = on track · Amber &gt; 10 pts · Red &gt; 20 pts</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="gantt-filter-group" class="flex flex-wrap items-center gap-1">
+            <button type="button" data-gantt-filter="active" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-300/40 bg-emerald-400/25 text-white font-medium">Active</button>
+            <button type="button" data-gantt-filter="delayed" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Delayed</button>
+            <button type="button" data-gantt-filter="all" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">All</button>
+            <button type="button" data-gantt-filter="WBS-01" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Sec 1</button>
+            <button type="button" data-gantt-filter="WBS-02" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Sec 2</button>
+            <button type="button" data-gantt-filter="WBS-03" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Sec 3</button>
+            <button type="button" data-gantt-filter="WBS-04" class="gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Sec 4</button>
+          </div>
+          <span class="text-white/20 hidden sm:inline">|</span>
+          <div id="gantt-view-group" class="flex items-center gap-1">
+            <button type="button" data-gantt-mode="Day" onclick="setGanttView('Day')" class="gantt-mode-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Day</button>
+            <button type="button" data-gantt-mode="Week" onclick="setGanttView('Week')" class="gantt-mode-btn px-2.5 py-1 rounded-full border border-emerald-300/40 bg-emerald-400/25 text-white font-medium">Week</button>
+            <button type="button" data-gantt-mode="Month" onclick="setGanttView('Month')" class="gantt-mode-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10">Month</button>
+          </div>
+        </div>
+      </div>
+      <div id="gantt-wrapper" class="overflow-x-auto border border-emerald-200/15 rounded-xl bg-black/25">
+        <svg id="ganttChart"></svg>
+      </div>
+    </div>
+
+    <div id="activity-detail-panel" class="fl-card p-5 xl:sticky xl:top-6">
+      <h3 class="fl-serif text-base font-bold text-white mb-1">Activity Inspector</h3>
+      <p class="text-xs text-emerald-100/75 mb-4">Click any delay alert or Gantt bar to view linked field entries, photos, and finish forecast.</p>
+      <div class="fl-inset-surface border-dashed p-6 text-center text-sm text-emerald-100/80">
+        No activity selected yet.
+      </div>
+    </div>
+  </div>
+{% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/hero.js' %}"></script>
+{% if project %}
+<script>
+  let ganttInstance = null;
+  let allGanttTasks = [];
+  let currentGanttFilter = 'active';
+  let currentGanttMode = 'Week';
+
+  function autoCenterGantt(targetBarId = null) {
+    const container = document.querySelector('#gantt-wrapper .gantt-container') || document.getElementById('gantt-wrapper');
+    const svg = document.getElementById('ganttChart');
+    if (!container || !svg) return;
+
+    requestAnimationFrame(() => {
+      if (targetBarId) {
+        const bar = svg.querySelector(`.bar-wrapper[data-id="${targetBarId}"] .bar`);
+        if (bar) {
+          const x = parseFloat(bar.getAttribute('x') || '0');
+          const w = parseFloat(bar.getAttribute('width') || '0');
+          container.scrollTo({
+            left: Math.max(0, x + w * 0.5 - container.clientWidth * 0.45),
+            behavior: 'smooth'
+          });
+          return;
+        }
+      }
+
+      const todayHighlight = svg.querySelector('.today-highlight');
+      if (todayHighlight) {
+        const x = parseFloat(todayHighlight.getAttribute('x') || '0');
+        container.scrollTo({
+          left: Math.max(0, x - container.clientWidth * 0.45),
+          behavior: 'smooth'
+        });
+        return;
+      }
+
+      // Otherwise center on the earliest visible bar in the current slice
+      const bars = Array.from(svg.querySelectorAll('.bar-wrapper .bar'));
+      if (bars.length) {
+        const xs = bars.map(b => parseFloat(b.getAttribute('x') || '0'));
+        const minX = Math.min(...xs);
+        container.scrollTo({
+          left: Math.max(0, minX - 48),
+          behavior: 'smooth'
+        });
+      }
+    });
+  }
+
+  function renderGantt(filterKey = currentGanttFilter, mode = currentGanttMode) {
+    currentGanttFilter = filterKey;
+    currentGanttMode = mode;
+
+    let filtered = allGanttTasks;
+    if (filterKey === 'active') {
+      filtered = allGanttTasks.filter(t => t.is_active);
+    } else if (filterKey === 'delayed') {
+      filtered = allGanttTasks.filter(t => t.flag === 'red' || t.flag === 'amber');
+    } else if (filterKey !== 'all') {
+      filtered = allGanttTasks.filter(t => t.wbs_code === filterKey);
+    }
+    if (!filtered.length) {
+      filtered = allGanttTasks;
+    }
+
+    document.querySelectorAll('.gantt-filter-btn').forEach(btn => {
+      const active = btn.dataset.ganttFilter === filterKey;
+      btn.className = active
+        ? 'gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-300/40 bg-emerald-400/25 text-white font-medium'
+        : 'gantt-filter-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10';
+    });
+
+    document.querySelectorAll('.gantt-mode-btn').forEach(btn => {
+      const active = btn.dataset.ganttMode === mode;
+      btn.className = active
+        ? 'gantt-mode-btn px-2.5 py-1 rounded-full border border-emerald-300/40 bg-emerald-400/25 text-white font-medium'
+        : 'gantt-mode-btn px-2.5 py-1 rounded-full border border-emerald-200/20 text-emerald-100 hover:bg-white/10';
+    });
+
+    const svgEl = document.getElementById('ganttChart');
+    svgEl.innerHTML = '';
+    if (!filtered.length) return;
+
+    ganttInstance = new Gantt("#ganttChart", filtered, {
+      view_mode: mode,
+      date_format: 'YYYY-MM-DD',
+      bar_height: 20,
+      padding: 12,
+      column_width: mode === 'Day' ? 32 : mode === 'Week' ? 28 : 80,
+      on_click: (task) => {
+        if (task.activity_id) {
+          loadActivityDetail(task.activity_id, task.id);
+        }
+      },
+      custom_popup_html: (task) => `
+        <div class="p-2.5 text-xs bg-emerald-950 border border-emerald-300/30 text-white rounded-lg shadow-lg min-w-[200px]">
+          <div class="font-semibold mb-1">${task.name}</div>
+          <div>Actual: <b>${task.progress}%</b> | Planned: <b>${task.planned_pct}%</b></div>
+          <div>Variance: <b>${task.variance_pts} pts</b> (${task.flag.toUpperCase()})</div>
+        </div>
+      `
+    });
+
+    autoCenterGantt();
+  }
+
+  function setGanttView(mode) {
+    renderGantt(currentGanttFilter, mode);
+  }
+
+  function loadActivityDetail(activityId, ganttBarId = null) {
+    htmx.ajax('GET', `/api/analytics/activity/${activityId}/`, {
+      target: '#activity-detail-panel',
+      swap: 'innerHTML'
+    });
+    if (ganttBarId) {
+      autoCenterGantt(ganttBarId);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const sRes = await fetch("{% url 'analytics:s_curve_json' %}?project={{ project.id }}");
+    const sData = await sRes.json();
+    const ctx = document.getElementById('scurveChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: sData.labels,
+        datasets: [
+          {
+            label: 'Planned %',
+            data: sData.planned,
+            borderColor: 'rgba(203, 213, 225, 0.80)',
+            borderDash: [6, 4],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.2
+          },
+          {
+            label: 'Actual %',
+            data: sData.actual,
+            borderColor: '#34d399',
+            backgroundColor: 'rgba(52, 211, 153, 0.16)',
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.2,
+            spanGaps: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            labels: { color: '#d1fae5', font: { size: 12 } }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255, 255, 255, 0.06)' },
+            ticks: { maxTicksLimit: 10, color: 'rgba(209, 250, 229, 0.72)', font: { size: 11 } }
+          },
+          y: {
+            min: 0,
+            max: 100,
+            grid: { color: 'rgba(255, 255, 255, 0.08)' },
+            ticks: { color: 'rgba(209, 250, 229, 0.72)', callback: v => v + '%' }
+          }
+        }
+      }
+    });
+
+    const gRes = await fetch("{% url 'analytics:gantt_json' %}?project={{ project.id }}");
+    const gData = await gRes.json();
+    allGanttTasks = gData.tasks || [];
+
+    document.querySelectorAll('.gantt-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderGantt(btn.dataset.ganttFilter, currentGanttMode));
+    });
+
+    renderGantt('active', 'Week');
+  });
+</script>
+{% endif %}
+{% endblock %}

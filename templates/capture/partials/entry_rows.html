@@ -1,0 +1,7 @@
+{% for entry in entries %}
+  {% include "capture/partials/entry_card.html" %}
+{% empty %}
+  <div class="fl-card p-8 text-center text-sm text-emerald-100/70">
+    No field entries match this filter.
+  </div>
+{% endfor %}

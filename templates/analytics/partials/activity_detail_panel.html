@@ -1,0 +1,63 @@
+<div>
+  <div class="flex items-start justify-between gap-2 mb-3">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">{{ detail.code }}</span>
+      <h3 class="fl-serif text-base font-bold text-white">{{ detail.name }}</h3>
+      <p class="text-xs text-emerald-100/65">{{ detail.wbs }} · Chainage {{ detail.chainage }}</p>
+    </div>
+    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase border
+      {% if detail.flag == 'red' %}bg-rose-500/20 border-rose-400/35 text-rose-200
+      {% elif detail.flag == 'amber' %}bg-amber-500/20 border-amber-400/35 text-amber-200
+      {% else %}bg-emerald-500/20 border-emerald-400/35 text-emerald-200{% endif %}">
+      {{ detail.flag }}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
+    <div class="fl-inset-surface p-2.5">
+      <div class="text-emerald-100/60">Quantity</div>
+      <div class="font-semibold text-white mt-0.5">{{ detail.actual_qty }} / {{ detail.planned_qty }} {{ detail.unit }}</div>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <div class="text-emerald-100/60">Progress (Act / Plan)</div>
+      <div class="font-semibold text-white mt-0.5">{{ detail.actual_pct }}% / {{ detail.planned_pct }}%</div>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <div class="text-emerald-100/60">Productivity (7d avg)</div>
+      <div class="font-semibold text-white mt-0.5">
+        {% if detail.productivity_per_day %}{{ detail.productivity_per_day }} {{ detail.unit }}/day{% else %}-{% endif %}
+      </div>
+    </div>
+    <div class="fl-inset-surface p-2.5">
+      <div class="text-emerald-100/60">Forecast Finish</div>
+      <div class="font-semibold {% if detail.forecast_delay_days and detail.forecast_delay_days > 0 %}text-rose-300{% else %}text-white{% endif %} mt-0.5">
+        {{ detail.forecast_finish|default:"-" }}
+        {% if detail.forecast_delay_days is not None and detail.forecast_delay_days > 0 %}
+          (+{{ detail.forecast_delay_days }}d)
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-200/70 mb-2">
+    Linked Field Updates ({{ detail.entries|length }})
+  </h4>
+  {% if detail.entries %}
+    <div class="space-y-2 max-h-64 overflow-y-auto">
+      {% for e in detail.entries %}
+        <div class="fl-inset-surface p-2.5 text-xs">
+          <div class="flex justify-between text-emerald-100/60 mb-1">
+            <span>{{ e.report_date }}</span>
+            <span class="font-medium text-emerald-200">{{ e.quantity|default:"-" }} {{ e.unit }} ({{ e.link_status }})</span>
+          </div>
+          <p class="text-white">{{ e.raw_text }}</p>
+          {% if e.photo_url %}
+            <img src="{{ e.photo_url }}" alt="Site photo" class="mt-2 rounded max-h-28 object-cover" />
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-xs text-emerald-100/65">No linked updates recorded yet for this activity.</p>
+  {% endif %}
+</div>
