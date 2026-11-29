@@ -62,6 +62,17 @@ class ProgressEntryForm(forms.ModelForm):
             self.initial["report_date"] = getattr(
                 settings, "DEMO_AS_OF_DATE", date.today().isoformat()
             )
+        self.fields["raw_text"].required = False
         self.fields["quantity"].required = False
         self.fields["unit"].required = False
         self.fields["photo"].required = False
+
+    def clean(self):
+        cleaned = super().clean()
+        raw_text = (cleaned.get("raw_text") or "").strip()
+        photo = cleaned.get("photo")
+        if not raw_text and not photo:
+            raise forms.ValidationError("Provide site update text or upload a DPR photo for OCR.")
+        if not raw_text and photo:
+            cleaned["raw_text"] = "DPR photo uploaded"
+        return cleaned

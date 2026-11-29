@@ -67,8 +67,9 @@ def compute_text_similarities(
     raw_text: str,
     candidates: list[ActivitySpec],
     include_tfidf: bool = True,
+    embedding_sims: list[float] | None = None,
 ) -> list[float]:
-    """Compute 0.0-1.0 text similarity using rapidfuzz + optional TF-IDF cosine."""
+    """Compute 0.0-1.0 text similarity using rapidfuzz + optional TF-IDF / embeddings."""
     if not candidates:
         return []
 
@@ -87,15 +88,24 @@ def compute_text_similarities(
         fuzzy_scores.append(min(1.0, max(name_score, 0.92 * syn_score)))
         docs.append(f"{c.code} {c.wbs_name} {c.name} {' '.join(syns)}".lower())
 
-    if not include_tfidf:
+    if not include_tfidf and embedding_sims is None:
         return [round(s, 4) for s in fuzzy_scores]
 
-    try:
-        vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=1)
-        matrix = vectorizer.fit_transform([query] + docs)
-        cos_sims = cosine_similarity(matrix[0:1], matrix[1:]).flatten()
-    except ValueError:
+    if include_tfidf:
+        try:
+            vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=1)
+            matrix = vectorizer.fit_transform([query] + docs)
+            cos_sims = cosine_similarity(matrix[0:1], matrix[1:]).flatten()
+        except ValueError:
+            cos_sims = [0.0] * len(candidates)
+    else:
         cos_sims = [0.0] * len(candidates)
+
+    if embedding_sims is not None and len(embedding_sims) == len(candidates):
+        return [
+            round(min(1.0, 0.58 * f + 0.30 * float(t) + 0.25 * float(e)), 4)
+            for f, t, e in zip(fuzzy_scores, cos_sims, embedding_sims, strict=True)
+        ]
 
     combined = [
         round(min(1.0, 0.72 * f + 0.45 * float(t)), 4)
@@ -166,13 +176,19 @@ def score_candidates(
     buffer_days: int = 14,
     include_tfidf: bool = True,
     use_unit_chainage: bool = True,
+    embedding_sims: list[float] | None = None,
 ) -> list[ScoredCandidate]:
     """Score and rank candidate activities descending by weighted total score."""
     if not candidates:
         return []
 
     w = weights or DEFAULT_WEIGHTS
-    text_sims = compute_text_similarities(raw_text, candidates, include_tfidf=include_tfidf)
+    text_sims = compute_text_similarities(
+        raw_text,
+        candidates,
+        include_tfidf=include_tfidf,
+        embedding_sims=embedding_sims,
+    )
 
     results: list[ScoredCandidate] = []
     for cand, text_sim in zip(candidates, text_sims, strict=True):

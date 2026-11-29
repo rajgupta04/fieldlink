@@ -30,6 +30,7 @@
     <span>Credited Qty: <b class="text-white">{{ entry.quantity|default:"-" }} {{ entry.unit }}</b></span>
     {% if entry.extracted.work_type %}<span>Extracted Type: <b class="text-white">{{ entry.extracted.work_type }}</b></span>{% endif %}
     {% if entry.extracted.chainage_from_m != None %}<span>Chainage: <b class="text-white">{{ entry.extracted.chainage_from_m }} m</b></span>{% endif %}
+    {% if entry.extracted.ocr_method %}<span>DPR OCR: <b class="text-emerald-200">{{ entry.extracted.ocr_method }}</b></span>{% endif %}
   </div>
 
   {% if entry.candidates.all %}

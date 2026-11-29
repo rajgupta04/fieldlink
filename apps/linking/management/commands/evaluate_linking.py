@@ -10,6 +10,7 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.linking.embeddings import embeddings_available
 from apps.linking.extraction import extract_fields
 from apps.linking.scoring import decide_link
 from apps.linking.service import rank_for_update
@@ -36,6 +37,7 @@ def evaluate_config(
     use_unit_chainage: bool,
     include_tfidf: bool,
     use_llm: bool,
+    use_embeddings: bool = False,
 ) -> EvalMetrics:
     top1_hits = 0
     top3_hits = 0
@@ -60,6 +62,7 @@ def evaluate_config(
             include_tfidf=include_tfidf,
             use_unit_chainage=use_unit_chainage,
             ignore_completion=True,
+            use_embeddings=use_embeddings,
         )
 
         top_codes = [c.activity.code for c in ranked[:3]]
@@ -111,6 +114,11 @@ class Command(BaseCommand):
             action="store_true",
             help="Use LLM extraction if LLM_API_KEY is configured (default: regex).",
         )
+        parser.add_argument(
+            "--with-embeddings",
+            action="store_true",
+            help="Also evaluate optional sentence-transformers baseline if installed.",
+        )
 
     def handle(self, *args, **options):
         project = Project.objects.first()
@@ -128,11 +136,20 @@ class Command(BaseCommand):
             raise CommandError(f"No items found for split={split!r}")
 
         configs = [
-            ("1. Fuzzy text only", False, False, False),
-            ("2. + Candidate filters", True, False, False),
-            ("3. + Unit & chainage scoring", True, True, False),
-            ("4. + TF-IDF semantic (full)", True, True, True),
+            ("1. Fuzzy text only", False, False, False, False),
+            ("2. + Candidate filters", True, False, False, False),
+            ("3. + Unit & chainage scoring", True, True, False, False),
+            ("4. + TF-IDF semantic (full)", True, True, True, False),
         ]
+        if options["with_embeddings"]:
+            if embeddings_available():
+                configs.append(("5. + Sentence embeddings", True, True, True, True))
+            else:
+                self.stdout.write(
+                    self.style.WARNING(
+                        "sentence-transformers is not installed; skipping embeddings row."
+                    )
+                )
 
         self.stdout.write(
             self.style.MIGRATE_HEADING(
@@ -143,7 +160,7 @@ class Command(BaseCommand):
         self.stdout.write(header)
         self.stdout.write("-" * len(header))
 
-        for label, use_filters, use_uc, use_tfidf in configs:
+        for label, use_filters, use_uc, use_tfidf, use_emb in configs:
             m = evaluate_config(
                 project.id,
                 items,
@@ -152,6 +169,7 @@ class Command(BaseCommand):
                 use_unit_chainage=use_uc,
                 include_tfidf=use_tfidf,
                 use_llm=options["use_llm"],
+                use_embeddings=use_emb,
             )
             self.stdout.write(
                 f"{m.label:<30} | {m.top1_acc:>6.1f}% | {m.top3_acc:>6.1f}% | "

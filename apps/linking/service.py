@@ -12,8 +12,10 @@ from django.db.models import F, Q
 from apps.capture.models import ProgressEntry
 from apps.schedule.models import Activity
 
+from .embeddings import compute_embedding_similarities
 from .extraction import ExtractedUpdate, extract_fields
 from .models import LinkCandidate
+from .ocr import extract_text_from_image
 from .scoring import ActivitySpec, ScoredCandidate, decide_link, score_candidates
 
 
@@ -99,6 +101,7 @@ def rank_for_update(
     include_tfidf: bool = True,
     use_unit_chainage: bool = True,
     ignore_completion: bool = False,
+    use_embeddings: bool | None = None,
 ) -> list[ScoredCandidate]:
     """Filter and score activities for a given text + extracted fields."""
     if use_filters:
@@ -114,6 +117,16 @@ def rank_for_update(
         )
 
     specs = [activity_to_spec(a) for a in acts]
+    embed_flag = (
+        getattr(settings, "USE_EMBEDDINGS", False)
+        if use_embeddings is None
+        else use_embeddings
+    )
+    embedding_sims = None
+    if embed_flag and specs:
+        docs = [f"{s.code} {s.wbs_name} {s.name} {s.work_type}" for s in specs]
+        embedding_sims = compute_embedding_similarities(raw_text, docs)
+
     return score_candidates(
         raw_text=raw_text,
         report_date=report_date,
@@ -127,6 +140,7 @@ def rank_for_update(
         buffer_days=getattr(settings, "LINK_WINDOW_BUFFER_DAYS", 14),
         include_tfidf=include_tfidf,
         use_unit_chainage=use_unit_chainage,
+        embedding_sims=embedding_sims,
     )
 
 
@@ -137,10 +151,25 @@ def process_progress_entry(
     use_llm: bool = True,
     top_k_store: int = 5,
 ) -> ProgressEntry:
-    """Run extraction, candidate scoring, and auto-link/review decision."""
-    extracted = extract_fields(entry.raw_text, use_llm=use_llm)
+    """Run optional DPR photo OCR, extraction, candidate scoring, and linking."""
+    combined_text = entry.raw_text or ""
+    ocr_meta: dict[str, str] = {}
 
-    entry.extracted = extracted.to_audit_dict()
+    if entry.photo:
+        try:
+            ocr_res = extract_text_from_image(entry.photo.path, use_llm_vision=use_llm)
+            if ocr_res.text:
+                ocr_meta = {"ocr_text": ocr_res.text, "ocr_method": ocr_res.method}
+                combined_text = f"{combined_text}\n{ocr_res.text}".strip()
+                if not entry.raw_text or entry.raw_text == "DPR photo uploaded":
+                    entry.raw_text = ocr_res.text
+        except (ValueError, NotImplementedError):
+            pass
+
+    extracted = extract_fields(combined_text, use_llm=use_llm)
+    audit = extracted.to_audit_dict()
+    audit.update(ocr_meta)
+    entry.extracted = audit
     entry.extraction_method = extracted.method
 
     if entry.quantity is None and extracted.quantity is not None:
@@ -150,7 +179,7 @@ def process_progress_entry(
 
     ranked = rank_for_update(
         project_id=entry.project_id,
-        raw_text=entry.raw_text,
+        raw_text=combined_text,
         report_date=entry.report_date,
         extracted=extracted,
     )
