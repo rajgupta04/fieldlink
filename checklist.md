@@ -55,4 +55,5 @@
 - [x] `python manage.py check` passing (0 issues)
 - [x] `python manage.py evaluate_linking` verified on `dev` (20) and `test` (40) splits
 - [x] `README.md` with setup instructions and command reference
-- [ ] Non-code college deliverables: written report, slides, ER diagram, backup demo video
+- [x] Live demo walkthrough & viva defense guide (`docs/live_demo_walkthrough.md`)
+- [ ] Remaining non-code college deliverables: final written report, presentation slides, ER diagram, backup demo video

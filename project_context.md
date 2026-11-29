@@ -45,7 +45,8 @@ fieldlink/
 │   └── analytics/      # progress, forecast, dashboard, JSON/HTMX endpoints, simulate_day
 ├── templates/          # base.html, analytics/, capture/, schedule/
 ├── data/               # synthetic_schedule.csv, dependencies.csv, labelled_updates.json
-└── tests/              # 14 unit & integration tests
+├── docs/               # live_demo_walkthrough.md (5-min demo script & viva Q&A)
+└── tests/              # 16 unit & integration tests
 ```
 
 ## 5. Implemented URLs
