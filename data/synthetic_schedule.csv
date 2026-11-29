@@ -1,0 +1,36 @@
+wbs_code,wbs_name,parent_wbs,code,name,work_type,unit,planned_qty,weight,planned_start,planned_finish,start_chainage_m,end_chainage_m
+WBS-00,Project-Wide Milestones,,PM-00-MOB,Site mobilisation & compound setup,other,nos,1,200,2026-06-01,2026-06-14,,
+WBS-00,Project-Wide Milestones,,PM-00-MAT,DI & HDPE pipe procurement & delivery,other,m,8000,1500,2026-06-05,2026-07-25,0,8000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-SUR,Survey & centerline marking - Section 1,survey,m,2000,500,2026-06-08,2026-06-20,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-EXC,Trench excavation - Section 1,excavation,m3,3000,3000,2026-06-15,2026-07-10,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-BED,Sand bedding preparation - Section 1,bedding,m,2000,1500,2026-06-22,2026-07-18,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-LAY,Pipe laying - Section 1,laying,m,2000,2500,2026-06-28,2026-07-28,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-JNT,Pipe jointing & welding - Section 1,jointing,nos,167,1500,2026-07-02,2026-08-05,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-HYD,Hydrostatic pressure testing - Section 1,hydrotest,m,2000,1500,2026-07-25,2026-08-18,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-BCK,Trench backfilling - Section 1,backfill,m3,2400,2000,2026-08-01,2026-08-28,0,2000
+WBS-01,Section 1 (CH 0+000 - 2+000),,PL-01-RST,Surface restoration & reinstatement - Section 1,restoration,m,2000,1000,2026-08-12,2026-09-10,0,2000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-SUR,Survey & centerline marking - Section 2,survey,m,2000,500,2026-06-20,2026-07-02,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-EXC,Trench excavation - Section 2,excavation,m3,3000,3000,2026-06-28,2026-07-26,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-BED,Sand bedding preparation - Section 2,bedding,m,2000,1500,2026-07-08,2026-08-06,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-LAY,Pipe laying - Section 2,laying,m,2000,2500,2026-07-16,2026-08-24,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-JNT,Pipe jointing & welding - Section 2,jointing,nos,167,1500,2026-07-22,2026-08-30,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-HYD,Hydrostatic pressure testing - Section 2,hydrotest,m,2000,1500,2026-08-16,2026-09-12,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-BCK,Trench backfilling - Section 2,backfill,m3,2400,2000,2026-08-25,2026-09-22,2000,4000
+WBS-02,Section 2 (CH 2+000 - 4+000),,PL-02-RST,Surface restoration & reinstatement - Section 2,restoration,m,2000,1000,2026-09-05,2026-10-02,2000,4000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-SUR,Survey & centerline marking - Section 3,survey,m,2000,500,2026-07-10,2026-07-24,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-EXC,Trench excavation - Section 3,excavation,m3,3000,3000,2026-07-20,2026-08-22,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-BED,Sand bedding preparation - Section 3,bedding,m,2000,1500,2026-08-01,2026-09-02,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-LAY,Pipe laying - Section 3,laying,m,2000,2500,2026-08-12,2026-09-20,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-JNT,Pipe jointing & welding - Section 3,jointing,nos,167,1500,2026-08-20,2026-09-28,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-HYD,Hydrostatic pressure testing - Section 3,hydrotest,m,2000,1500,2026-09-15,2026-10-12,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-BCK,Trench backfilling - Section 3,backfill,m3,2400,2000,2026-09-25,2026-10-22,4000,6000
+WBS-03,Section 3 (CH 4+000 - 6+000),,PL-03-RST,Surface restoration & reinstatement - Section 3,restoration,m,2000,1000,2026-10-05,2026-11-02,4000,6000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-SUR,Survey & centerline marking - Section 4,survey,m,2000,500,2026-08-10,2026-08-24,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-EXC,Trench excavation - Section 4,excavation,m3,3000,3000,2026-08-22,2026-09-24,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-BED,Sand bedding preparation - Section 4,bedding,m,2000,1500,2026-09-05,2026-10-05,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-LAY,Pipe laying - Section 4,laying,m,2000,2500,2026-09-16,2026-10-20,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-JNT,Pipe jointing & welding - Section 4,jointing,nos,167,1500,2026-09-24,2026-10-28,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-HYD,Hydrostatic pressure testing - Section 4,hydrotest,m,2000,1500,2026-10-18,2026-11-08,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-BCK,Trench backfilling - Section 4,backfill,m3,2400,2000,2026-10-28,2026-11-18,6000,8000
+WBS-04,Section 4 (CH 6+000 - 8+000),,PL-04-RST,Surface restoration & reinstatement - Section 4,restoration,m,2000,1000,2026-11-05,2026-11-24,6000,8000
+WBS-00,Project-Wide Milestones,,PM-00-COM,System commissioning & chlorination,other,m,8000,1500,2026-11-18,2026-11-30,0,8000
