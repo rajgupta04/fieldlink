@@ -1,4 +1,4 @@
-"""Integration tests covering seed_demo, capture, linking, review, and dashboard APIs."""
+"""Integration tests covering RBAC, seed_demo, capture, linking, review, and dashboard APIs."""
 
 import pytest
 from django.core.management import call_command
@@ -14,6 +14,17 @@ def test_end_to_end_seed_capture_review_and_dashboard(client):
     project = Project.objects.first()
     assert project is not None
     assert Activity.objects.filter(project=project).count() == 35
+
+    # Unauthenticated requests to operational routes redirect to login
+    assert client.get(reverse("capture:entry_create")).status_code == 302
+    assert "/accounts/login/" in client.get(reverse("capture:entry_create")).url
+    assert client.get(reverse("capture:entry_list")).status_code == 302
+    assert client.get(reverse("schedule:project_list")).status_code == 302
+
+    # Sign in as Site Engineer: allowed to capture updates, blocked from Planner-only actions
+    assert client.login(username="site_engineer", password="fieldlink123")
+    assert client.get(reverse("schedule:import", args=[project.id])).status_code == 403
+    assert client.post(reverse("analytics:simulate_day")).status_code == 403
 
     # Submit a clear auto-linkable update via POST
     resp = client.post(
@@ -43,8 +54,20 @@ def test_end_to_end_seed_capture_review_and_dashboard(client):
     assert pending is not None
     assert pending.candidates.count() >= 1
 
-    # Confirm pending entry manually via review queue endpoint
+    # Site Engineer cannot confirm links (403)
     target_act = Activity.objects.get(project=project, code="PL-02-LAY")
+    assert (
+        client.post(
+            reverse("capture:entry_link", args=[pending.id]),
+            data={"activity_id": target_act.id, "quantity": "95", "unit": "m"},
+        ).status_code
+        == 403
+    )
+
+    # Switch to Planner role: can confirm links, import schedules, and simulate day
+    client.logout()
+    assert client.login(username="planner", password="fieldlink123")
+
     link_resp = client.post(
         reverse("capture:entry_link", args=[pending.id]),
         data={"activity_id": target_act.id, "quantity": "95", "unit": "m"},
@@ -80,6 +103,7 @@ def test_end_to_end_seed_capture_review_and_dashboard(client):
         page_resp = client.get(url)
         assert page_resp.status_code == 200
         assert "fl-scenery-banner" in page_resp.content.decode("utf-8")
+
     scurve = client.get(reverse("analytics:s_curve_json"), {"project": project.id})
     assert scurve.status_code == 200
     assert len(scurve.json()["labels"]) > 100
@@ -96,6 +120,6 @@ def test_end_to_end_seed_capture_review_and_dashboard(client):
     assert detail.status_code == 200
     assert detail.json()["code"] == "PL-02-LAY"
 
-    # Simulate Day endpoint
+    # Simulate Day endpoint (Planner allowed)
     sim_resp = client.post(reverse("analytics:simulate_day"))
     assert sim_resp.status_code == 302

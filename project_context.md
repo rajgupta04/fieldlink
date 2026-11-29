@@ -67,7 +67,9 @@ fieldlink/
 ## 6. Verified Baseline & Test Results (2026-11-27)
 - **Django Check:** `python manage.py check` — 0 issues.
 - **Lint:** `ruff check .` — All checks passed.
-- **Test Suite:** `pytest -v` — 14 passed (`test_chainage.py`, `test_extraction_scoring.py`, `test_progress_forecast.py`, `test_importers.py`, `test_workflow_integration.py`).
+- **Access Control:** `@login_required` and `@role_required(...)` ([config/permissions.py](file:///s:/Workplace/fieldlink/config/permissions.py)) enforced using Django Groups (`Site Engineer`, `Planner`, `Project Manager`) with themed `/accounts/login/` and `403.html`. Demo users seeded by `seed_demo`: `site_engineer`/`fieldlink123`, `planner`/`fieldlink123`, `admin`/`admin123`.
+- **DPR Photo OCR & Optional Embeddings:** [ocr.py](file:///s:/Workplace/fieldlink/apps/linking/ocr.py) extracts text from uploaded DPR photos via LLM Vision or local `pytesseract`; [embeddings.py](file:///s:/Workplace/fieldlink/apps/linking/embeddings.py) provides a module-level singleton `SentenceTransformer` scorer gated by `USE_EMBEDDINGS=True`.
+- **Test Suite:** `pytest -v` — 16 passed (`test_chainage.py`, `test_extraction_scoring.py`, `test_progress_forecast.py`, `test_importers.py`, `test_ocr_embeddings.py`, `test_workflow_integration.py`).
 - **Demo Seed (`python manage.py seed_demo`):** 35 activities, 37 dependencies, 38 linked entries, 3 pending review-queue entries. Demo users: `admin` (`admin123`), `site_engineer` (`fieldlink123`).
 - **Linking Evaluation (Regex Extractor):**
   - **Dev split (n=20):** Full pipeline Top-1 `100.0%`, Top-3 `100.0%`, Auto Precision `100.0%`, Review Rate `10.0%`.

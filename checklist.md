@@ -46,11 +46,13 @@
 - [x] `simulate_day` management command + `/demo/simulate-day/` endpoint/button
 
 ## Phase 7: Verification & Definition of Done
-- [x] Unit tests (`test_chainage.py`, `test_extraction_scoring.py`, `test_progress_forecast.py`, `test_importers.py`)
-- [x] Integration test (`test_workflow_integration.py`: seed → capture → auto-link & review confirm → dashboard/endpoints → simulate_day)
-- [x] `pytest -v` passing (14 passed)
+- [x] Unit tests (`test_chainage.py`, `test_extraction_scoring.py`, `test_progress_forecast.py`, `test_importers.py`, `test_ocr_embeddings.py`)
+- [x] Integration test (`test_workflow_integration.py`: RBAC login/role checks → seed → capture → auto-link & review confirm → dashboard/endpoints → simulate_day)
+- [x] Role-based access control (`config/permissions.py`: `@login_required` + `@role_required` for `Site Engineer`, `Planner`, `Project Manager`, plus themed login/403 views)
+- [x] Optional Week 7 stretch: DPR photo OCR (`apps/linking/ocr.py` via LLM Vision / `pytesseract`) and singleton `sentence-transformers` embeddings (`apps/linking/embeddings.py` behind `USE_EMBEDDINGS`)
+- [x] `pytest -v` passing (16 passed)
 - [x] `ruff check .` passing (0 errors)
 - [x] `python manage.py check` passing (0 issues)
 - [x] `python manage.py evaluate_linking` verified on `dev` (20) and `test` (40) splits
 - [x] `README.md` with setup instructions and command reference
-- [ ] Optional stretch / college deliverables: OCR on DPR photos, report, slides, backup demo video
+- [ ] Non-code college deliverables: written report, slides, ER diagram, backup demo video

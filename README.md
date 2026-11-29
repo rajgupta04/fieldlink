@@ -44,6 +44,16 @@ pytest                                     # Run unit & integration test suite
 ruff check .                               # Run linter
 ```
 
+## Roles & Demo Accounts (`seed_demo`)
+
+Operational routes enforce `@login_required` and Django Group role checks (`/accounts/login/`):
+
+| Username | Password | Role | Permissions |
+|---|---|---|---|
+| `site_engineer` | `fieldlink123` | Site Engineer | Submit field updates & DPR photos, browse projects/activities |
+| `planner` | `fieldlink123` | Planner | Capture + confirm/reject review links, import schedules, simulate day |
+| `admin` | `admin123` | Project Manager (Superuser) | Full access + Django Admin |
+
 ## Configuration
 
-Copy `.env.example` to `.env` to override defaults (`DATABASE_URL` for PostgreSQL, `LLM_API_KEY` for optional OpenAI-compatible JSON extraction with automatic regex fallback, or delay/linking thresholds).
+Copy `.env.example` to `.env` to override defaults (`DATABASE_URL` for PostgreSQL, `LLM_API_KEY` for optional OpenAI-compatible JSON extraction + Vision OCR with automatic regex/`pytesseract` fallback, `USE_EMBEDDINGS=True` for optional `sentence-transformers` scoring, or delay/linking thresholds).
