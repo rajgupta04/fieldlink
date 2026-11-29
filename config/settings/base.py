@@ -98,6 +98,10 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
+
 # Domain & Linking Configuration
 LINK_AUTO_SCORE_THRESHOLD = env("LINK_AUTO_SCORE_THRESHOLD")
 LINK_AUTO_MARGIN_THRESHOLD = env("LINK_AUTO_MARGIN_THRESHOLD")
@@ -109,6 +113,8 @@ LINK_SCORING_WEIGHTS = {
     "date_fit": 0.10,
     "work_type_match": 0.15,
 }
+USE_EMBEDDINGS = env.bool("USE_EMBEDDINGS", default=False)
+EMBEDDING_MODEL = env("EMBEDDING_MODEL", default="all-MiniLM-L6-v2")
 
 # Analytics Configuration
 DELAY_AMBER_THRESHOLD_PTS = env("DELAY_AMBER_THRESHOLD_PTS")

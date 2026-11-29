@@ -15,6 +15,7 @@ from django.views.decorators.http import require_POST
 
 from apps.capture.models import ProgressEntry
 from apps.schedule.models import Activity, Dependency, Project
+from config.permissions import ROLE_PLANNER, ROLE_PROJECT_MANAGER, role_required
 
 from .forecast import (
     ActivityForecastNode,
@@ -388,6 +389,7 @@ def activity_detail_json(request, activity_id: int):
     return JsonResponse(data)
 
 
+@role_required(ROLE_PLANNER, ROLE_PROJECT_MANAGER)
 @require_POST
 def simulate_day_view(request):
     """Inject a batch of synthetic daily site updates for live demo."""

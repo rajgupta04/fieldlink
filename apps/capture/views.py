@@ -5,28 +5,24 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
-from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.linking.service import confirm_entry_link, process_progress_entry
 from apps.schedule.models import Activity, Project
+from config.permissions import (
+    ROLE_PLANNER,
+    ROLE_PROJECT_MANAGER,
+    ROLE_SITE_ENGINEER,
+    role_required,
+)
 
 from .forms import ProgressEntryForm
 from .models import ProgressEntry
 
 
-def _get_submitter(request):
-    if request.user.is_authenticated:
-        return request.user
-    User = get_user_model()
-    user, _ = User.objects.get_or_create(
-        username="site_engineer",
-        defaults={"first_name": "Site", "last_name": "Engineer"},
-    )
-    return user
-
-
+@role_required(ROLE_SITE_ENGINEER, ROLE_PLANNER, ROLE_PROJECT_MANAGER)
 @require_http_methods(["GET", "POST"])
 def entry_create(request):
     """Capture a new field update and run the extraction + linking pipeline."""
@@ -39,7 +35,7 @@ def entry_create(request):
         form = ProgressEntryForm(request.POST, request.FILES, initial=initial)
         if form.is_valid():
             entry = form.save(commit=False)
-            entry.submitted_by = _get_submitter(request)
+            entry.submitted_by = request.user
             entry.save()
             process_progress_entry(entry)
 
@@ -80,6 +76,7 @@ def entry_create(request):
     )
 
 
+@login_required
 def entry_list(request):
     """List captured entries with HTMX status filtering and review queue."""
     status = request.GET.get("status", "").strip()
@@ -115,6 +112,7 @@ def entry_list(request):
     return render(request, "capture/entry_list.html", context)
 
 
+@role_required(ROLE_PLANNER, ROLE_PROJECT_MANAGER)
 @require_POST
 def entry_link(request, entry_id: int):
     """Confirm, reassign, or reject a ProgressEntry link via HTMX or form POST."""

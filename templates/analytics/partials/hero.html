@@ -62,6 +62,14 @@
       Review{% if pending_count %} ({{ pending_count }}){% endif %}
     </a>
     <a href="{% url 'schedule:project_list' %}" class="glass-nav-link">Schedule</a>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="glass-nav-link bg-transparent border-0 cursor-pointer p-0">Sign Out ({{ user.username }})</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}" class="glass-nav-link">Sign In</a>
+    {% endif %}
   </nav>
 
   <!-- Center Liquid Glass Brand Stack & Infrastructure Sector Switcher -->

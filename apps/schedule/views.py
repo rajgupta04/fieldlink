@@ -6,21 +6,25 @@ from datetime import date
 
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from apps.analytics.progress import compute_activity_metrics
+from config.permissions import ROLE_PLANNER, ROLE_PROJECT_MANAGER, role_required
 
 from .importers import ScheduleImportError, import_msproject_xml, import_schedule_csv
 from .models import Activity, Project, WBSNode
 
 
+@login_required
 def project_list(request):
     """List all projects with quick counts."""
     projects = Project.objects.prefetch_related("activities", "wbs").all()
     return render(request, "schedule/project_list.html", {"projects": projects})
 
 
+@login_required
 def activity_list(request, project_id: int):
     """Display project activities with optional section (WBS) and work_type filters."""
     project = get_object_or_404(Project, pk=project_id)
@@ -67,6 +71,7 @@ def activity_list(request, project_id: int):
     return render(request, "schedule/activity_list.html", context)
 
 
+@role_required(ROLE_PLANNER, ROLE_PROJECT_MANAGER)
 @require_http_methods(["GET", "POST"])
 def import_schedule_view(request, project_id: int):
     """Upload a CSV (plus optional dependencies CSV) or MS Project XML schedule."""
