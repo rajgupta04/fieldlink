@@ -5,19 +5,19 @@
 {% block content %}
 <div class="max-w-md mx-auto mt-6">
   <div class="fl-scenery-banner">
-    <img src="{% static 'images/scene-waterpipeline.png' %}" alt="FieldLink sign in" class="fl-scenery-banner-img" />
+    <img src="{% static 'images/scene-waterpipeline.png' %}" alt="FieldLink workspace" class="fl-scenery-banner-img" />
     <div class="fl-scenery-banner-overlay"></div>
     <div class="fl-scenery-banner-content text-white">
-      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Role-Based Access</span>
-      <h1 class="fl-serif text-2xl font-bold mt-0.5">Sign In to FieldLink</h1>
-      <p class="text-xs text-emerald-100/85 mt-1">Authenticate as Site Engineer, Planner, or Project Manager.</p>
+      <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-300/90">Field Operations Portal</span>
+      <h1 class="fl-serif text-2xl sm:text-3xl font-bold mt-1">Welcome back</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/80 mt-1">Sign in to log daily site progress, review schedule links, and track live timelines.</p>
     </div>
   </div>
 
   <div class="fl-card p-6">
     {% if form.errors %}
       <div class="rounded-xl bg-rose-950/60 border border-rose-400/35 text-rose-200 px-4 py-2.5 text-xs mb-4">
-        Invalid username or password. Use one of the demo role presets below or your credentials.
+        Invalid username or password. Please check your credentials and try again.
       </div>
     {% endif %}
 
@@ -26,13 +26,13 @@
       <input type="hidden" name="next" value="{{ next }}" />
 
       <div>
-        <label class="block text-sm font-medium text-emerald-100 mb-1.5" for="id_username">Username</label>
-        <input type="text" name="username" id="id_username" autofocus required class="fl-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Enter username" />
+        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-100/80 mb-1.5" for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" autofocus required class="fl-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Enter your username" />
       </div>
 
       <div>
-        <label class="block text-sm font-medium text-emerald-100 mb-1.5" for="id_password">Password</label>
-        <input type="password" name="password" id="id_password" required class="fl-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Enter password" />
+        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-100/80 mb-1.5" for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" required class="fl-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Enter your password" />
       </div>
 
       <button type="submit" class="fl-btn-primary w-full rounded-full py-2.5 text-sm font-semibold">
@@ -41,19 +41,19 @@
     </form>
 
     <div class="mt-5 pt-4 border-t border-white/10">
-      <div class="text-xs font-semibold uppercase tracking-wider text-emerald-200/75 mb-2">Demo Role Presets</div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-200/70 mb-2">Quick Workspace Accounts</div>
       <div class="grid grid-cols-1 gap-2 text-xs">
         <button type="button" onclick="fillLogin('site_engineer', 'fieldlink123')" class="fl-inset-surface px-3 py-2 text-left hover:bg-white/10 transition flex items-center justify-between">
-          <span><b class="text-white">site_engineer</b> · <span class="text-emerald-200/80">Site Engineer</span></span>
-          <span class="text-emerald-300">Submit updates</span>
+          <span><b class="text-white">site_engineer</b> · <span class="text-emerald-200/75">Site Engineer</span></span>
+          <span class="text-emerald-300 font-medium">Field Capture</span>
         </button>
         <button type="button" onclick="fillLogin('planner', 'fieldlink123')" class="fl-inset-surface px-3 py-2 text-left hover:bg-white/10 transition flex items-center justify-between">
-          <span><b class="text-white">planner</b> · <span class="text-emerald-200/80">Planner</span></span>
-          <span class="text-emerald-300">Review, import, simulate</span>
+          <span><b class="text-white">planner</b> · <span class="text-emerald-200/75">Project Planner</span></span>
+          <span class="text-emerald-300 font-medium">Review &amp; Schedule</span>
         </button>
         <button type="button" onclick="fillLogin('admin', 'admin123')" class="fl-inset-surface px-3 py-2 text-left hover:bg-white/10 transition flex items-center justify-between">
-          <span><b class="text-white">admin</b> · <span class="text-emerald-200/80">Project Manager</span></span>
-          <span class="text-emerald-300">Full access + Admin</span>
+          <span><b class="text-white">admin</b> · <span class="text-emerald-200/75">Project Manager</span></span>
+          <span class="text-emerald-300 font-medium">Full Access</span>
         </button>
       </div>
     </div>

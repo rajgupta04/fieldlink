@@ -38,7 +38,8 @@ body.fl-theme::before {
 }
 
 .fl-serif {
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* Unified Subpage Glass Header */

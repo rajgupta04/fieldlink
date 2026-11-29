@@ -4,7 +4,7 @@
   const DOMAIN_PROFILES = {
     waterpipeline: {
       title: "Water Pipeline Corridors",
-      badge: "Active Demo · 8 km DI/HDPE",
+      badge: "8 km DI / HDPE · Active",
       stages: "Survey -> Trenching -> Sand Bedding -> Pipe Laying -> Jointing -> Hydrotest -> Backfill",
       sampleText: '"Laid 120m 300mm DI pipe near ch 2+400, dewatering ongoing"',
       extracted: "120 m · laying · CH 2+400 -> PL-02-LAY (96% confidence)",
@@ -12,7 +12,7 @@
     },
     road: {
       title: "Roads & Highways",
-      badge: "Linear Chainage Ready",
+      badge: "Linear Chainage WBS",
       stages: "Clearing & Grubbing -> Subgrade -> GSB -> WMM -> DBM -> Bituminous Concrete -> Markings",
       sampleText: '"WMM laying completed 340m RHS between ch 4+200 and 4+540"',
       extracted: "340 m · laying · CH 4+200..4+540 -> RD-03-WMM",
@@ -20,7 +20,7 @@
     },
     buildings: {
       title: "Buildings & Vertical Structures",
-      badge: "Floor / Zone WBS Ready",
+      badge: "Tower & Floor WBS",
       stages: "Excavation -> Piling & Footings -> RCC Columns & Slabs -> Masonry -> MEP -> Finishing",
       sampleText: '"Poured 85 m3 M30 concrete for Tower B 4th floor slab & beams"',
       extracted: "85 m3 · concreting · Tower B / L4 -> BLD-B4-SLAB",
@@ -28,7 +28,7 @@
     },
     bridges: {
       title: "Bridges, Culverts & Flyovers",
-      badge: "Pier / Span WBS Ready",
+      badge: "Pier & Span WBS",
       stages: "Bored Piling -> Pile Cap -> Pier Shaft -> Pier Cap -> Girder Launching -> Deck Slab",
       sampleText: '"Launched 2 PSC girders on Pier P4-P5 span, bearing grouting done"',
       extracted: "2 nos · girder launching · P4-P5 -> BRG-P4-GRD",
@@ -36,7 +36,7 @@
     },
     metro: {
       title: "Metro, Rail & Tunnels",
-      badge: "Track & Viaduct Ready",
+      badge: "Corridor & Viaduct WBS",
       stages: "Segment Casting -> Viaduct Erection -> Track Plinth -> Rail Welding -> OHE -> Signalling",
       sampleText: '"Erected 6 viaduct segments near Pier 42, tensioning complete"',
       extracted: "6 nos · viaduct erection · Pier 42 -> MTR-V42-SEG",
@@ -44,7 +44,7 @@
     },
     utilities: {
       title: "Urban Utilities & Drainage",
-      badge: "Smart City Grid Ready",
+      badge: "Network Grid WBS",
       stages: "Utility Shifting -> Stormwater Box Culvert -> Sewer Line -> Ducting -> Chambers -> Testing",
       sampleText: '"Installed 145m 600mm RCC stormwater drain along Sector 3 avenue"',
       extracted: "145 m · drainage · Sector 3 -> UTL-03-SWD",
